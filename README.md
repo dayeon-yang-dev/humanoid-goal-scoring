@@ -14,17 +14,17 @@ https://github.com/user-attachments/assets/21ee93fd-3430-48bc-8441-9bcf315b66a8
 ## Goal-scoring pipeline
 
 ```mermaid
-flowchart LR
-    A["RGB-D: ball observations"] --> C["Mission state machine"]
-    B["LiDAR + IMU: pose and keeper tracking"] --> C
-    C --> D["Approach and kick alignment"]
-    D --> E["Stability and geometry checks"]
-    E --> F["Keeper-aware timing"]
-    F --> G["PPO kick policy"]
-    E -->|Repeated refusal| H["Walking strike / push"]
-    G --> I["Observe and verify"]
-    H --> I
-    I -->|Ball not scored| C
+flowchart TB
+    S["Estimate ball position and robot pose"] --> A["Move behind the ball and align"]
+    A --> R{"Aligned and stable?"}
+    R -->|Yes| K["Time the shot and run the PPO kick"]
+    R -->|Repeatedly fails checks| P["Fall back to a walking strike or push"]
+    K --> V["Check shot outcome"]
+    P --> V
+    V -->|Retry if recoverable| A
+
+    classDef control fill:#174363,color:#ffffff,stroke:#174363
+    class R,K control
 ```
 
 - **Perception and localization:** Depth is back-projected into the robot frame; floor-relative height, color and geometry distinguish ball candidates. LiDAR scan matching against static walls estimates pose, with gyro and commanded-motion prediction between scans.
