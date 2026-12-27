@@ -6,7 +6,8 @@ A simulated Unitree G1 had to find a randomly placed soccer ball, align for a sh
 
 **Team result: 60/64 successful runs (93.75%), with no falls or respawns reported**, in a Mission 6 development evaluation on 16 December 2026. This is the team's reported result using the course simulator and referee, not the final competition score or a real-robot result.
 
-https://github.com/user-attachments/assets/aad5e8db-c2e9-49a0-abb3-9f5388a027e1
+https://github.com/user-attachments/assets/21ee93fd-3430-48bc-8441-9bcf315b66a8
+
 
 *7.8-second MuJoCo visualization of the team's PPO kick policy at normal speed and in slow motion. This simplified scene illustrates the kick, not the full goalkeeper mission or a recording of the 64-run evaluation.*
 
